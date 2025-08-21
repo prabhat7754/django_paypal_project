@@ -8,39 +8,39 @@
     <style>
         /* Custom styles for the card */
         .custom-card {
-            border: 2px solid #007bff; /* Card border color */
-            border-radius: 15px; /* Rounded corners */
-            overflow: hidden; /* Hide overflow for rounded corners */
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Shadow effect */
-            transition: transform 0.3s; /* Animation for hover effect */
+            border: 2px solid #007bff;
+            border-radius: 15px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+            transition: transform 0.3s; 
         }
 
         .custom-card:hover {
-            transform: scale(1.05); /* Scale effect on hover */
+            transform: scale(1.05); 
         }
 
         .card-header {
-            background-color: #007bff; /* Header background color */
-            color: white; /* Header text color */
+            background-color: #007bff; 
+            color: white; 
         }
 
         .card-title {
-            font-size: 1.5rem; /* Custom title size */
-            font-weight: bold; /* Bold title */
+            font-size: 1.5rem; 
+            font-weight: bold; 
         }
 
         .card-body {
-            padding: 20px; /* Custom body padding */
+            padding: 20px; 
         }
 
         .btn-custom {
-            background-color: #28a745; /* Custom button color */
-            color: white; /* Button text color */
-            border-radius: 20px; /* Rounded button */
+            background-color: #28a745; 
+            color: white; 
+            border-radius: 20px; 
         }
 
         .btn-custom:hover {
-            background-color: #218838; /* Button hover color */
+            background-color: #218838; 
         }
     </style>
 </head>
@@ -58,7 +58,7 @@
                     <p class="card-text">{{ course.description }}</p>
                     <h2 class="text-primary">Price: ${{ course.price }}</h2>
 
-                    <!-- PayPal button will be rendered here -->
+                    <!-- PayPal button -->
                     <div id="paypal-button-container" class="mt-4"></div>
                     <p id="result-message" class="mt-2"></p>
                 </div>
@@ -91,21 +91,21 @@
                     body: JSON.stringify({
                         cart: [
                             {
-                                id: "{{ course.id }}",  // Sending the course ID to the backend
-                                quantity: 1,  // You can modify this for multiple quantities
+                                id: "{{ course.id }}",  
+                                quantity: 1,  
                             },
                         ],
                     }),
                 });
 
                 if (!response.ok) {
-                    // Handle errors if the order could not be created
+            
                     const errorData = await response.json();
                     throw new Error(errorData.error || "Could not create order.");
                 }
 
                 const orderData = await response.json();
-                // Redirect the user to PayPal to approve the payment
+        
                 window.location.href = orderData.approval_url;
             } catch (error) {
                 // Display error messages
